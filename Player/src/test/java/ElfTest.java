@@ -1,6 +1,4 @@
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -16,70 +14,64 @@ class ElfTest {
     }
 
     @Test
-    @DisplayName("Test getSpell method")
+    @DisplayName("Test getSpeed method")
     void getSpell() {
 
-        assertEquals(100, wizard.getSpell());
+        assertEquals(100, elf.getSpeed());
     }
 
     @Test
-    @DisplayName("Test setSpell method")
+    @DisplayName("Test setSpeed method")
     void setSpell() {
 
-        wizard.setSpell(150);
-        assertEquals(150, wizard.getSpell());
+        elf.setSpeed(150);
+        assertEquals(150, elf.getSpeed());
     }
 
     @Test
     @DisplayName("Test getHealth method")
     void getHealth() {
 
-        assertEquals(50, wizard.getHealth());
+        assertEquals(50, elf.getHealth());
     }
 
     @Test
     @DisplayName("Test setHealth method")
     void setHealth() {
 
-        wizard.setHealth(150);
-        assertEquals(150, wizard.getHealth());
+        elf.setHealth(150);
+        assertEquals(150, elf.getHealth());
     }
 
     @Test
     @DisplayName("Test getStrength method")
     void getStrength() {
 
-        assertEquals(20, wizard.getStrength());
+        assertEquals(20, elf.getStrength());
     }
 
     @Test
     @DisplayName("Test setStrength method")
     void setStrength() {
 
-        wizard.setStrength(50);
-        assertEquals(50, wizard.getStrength());
+        elf.setStrength(50);
+        assertEquals(50, elf.getStrength());
     }
 
     @Test
     @DisplayName("Test getLives method")
     void getLives() {
 
-        assertEquals(3, wizard.getLives());
+        assertEquals(3, elf.getLives());
     }
 
     @Test
     @DisplayName("Test setLives method")
     void setLives() {
 
-        wizard.setLives(15);
-        assertEquals(15, wizard.getLives());
+        elf.setLives(15);
+        assertEquals(15, elf.getLives());
     }
 
-    @Test
-    @DisplayName("Test convertToElf method")
-    void convertToElf() {
 
-        Elf elf = wizard.convertToElf();
-        assertNotNull(elf);
-    }
 }

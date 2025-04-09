@@ -1,6 +1,5 @@
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -8,11 +7,17 @@ import org.junit.jupiter.api.Test;
 class WizardTest {
 
     Wizard wizard;
+    SpellLibrary spellLibraryMock;
 
     @BeforeEach
     void setUp() {
 
-        wizard = new Wizard(50, 20, 3, 100);
+        spellLibraryMock = mock(SpellLibrary.class);
+
+        when(spellLibraryMock.getRandomSpell()).thenReturn("Fireball");
+
+        wizard = new Wizard(50, 20, 3, 100, spellLibraryMock);
+
     }
 
     @Test
@@ -81,5 +86,15 @@ class WizardTest {
 
         Elf elf = wizard.convertToElf();
         assertNotNull(elf);
+    }
+
+    @Test
+    @DisplayName("Test castRandomSpell method")
+    void testCastRandomSpell() {
+        String result = wizard.castRandomSpell();
+
+        verify(spellLibraryMock, times(1)).getRandomSpell();
+
+        assertEquals("Casting Fireball", result);
     }
 }
